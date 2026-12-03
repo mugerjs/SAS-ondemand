@@ -1,0 +1,180 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for party.xlsx: the invited and contacts sheets, a few rows each */
+5          libname party ".";
+NOTE: Library PARTY assigned path=..
+6          data party.invited;
+7          	length Name $ 9 Invite_Method $ 13;
+8          	input Name $ Invite_Method & $13. Plus;
+9          	datalines;
+17         ;
+18         run;
+NOTE: DATA PARTY.INVITED
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set PARTY.INVITED has 7 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19         data party.contacts;
+20         	length Last_Name First_Name $ 9 Address $ 20 Phone $ 8 City $ 10 State $ 2 Email $ 24;
+21         	input Last_Name $ First_Name $ Address & $20. Phone $ City $ State $ Email $;
+22         	datalines;
+29         ;
+30         run;
+NOTE: DATA PARTY.CONTACTS
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set PARTY.CONTACTS has 6 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         libname party ".";
+NOTE: Library PARTY assigned path=..
+33
+34         Title "Party invitation contact information";
+35
+36         proc sql number;
+37         select *
+38         	from party.invited full join party.contacts
+39         	on Name=First_Name;
+40         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+41
+42         *libname party close;
+43
+44         proc sort data=party.invited
+45         		  out=party.invited_sort;
+46         	by Name;
+47         run;
+NOTE: PROC SORT data=PARTY.INVITED
+
+NOTE: There were 7 observations read from the data set PARTY.INVITED.
+NOTE: The data set PARTY.INVITED_SORT has 7 observations and 3 variables.
+NOTE: PROC SORT statement used.
+48
+49         proc sort data=party.contacts
+50         		  out=party.contacts_sort;
+51         	by First_Name;
+52         run;
+NOTE: PROC SORT data=PARTY.CONTACTS
+
+NOTE: There were 6 observations read from the data set PARTY.CONTACTS.
+NOTE: The data set PARTY.CONTACTS_SORT has 6 observations and 7 variables.
+NOTE: PROC SORT statement used.
+53
+54         Data ds_merge;
+55         	*length First_Name $ 9;
+56         	merge party.invited_sort(rename=(Name=First_Name))
+57         		  party.contacts_sort;
+58         	by First_Name;
+59         run;
+NOTE: DATA WORK.DS_MERGE
+
+
+NOTE: There were 7 observations read from the data set PARTY.INVITED_SORT.
+NOTE: There were 6 observations read from the data set PARTY.CONTACTS_SORT.
+NOTE: The data set WORK.DS_MERGE has 8 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+60
+61         Title "Data Step Full Merge Result";
+62         proc print data=ds_merge;
+63         run;
+NOTE: PROC PRINT data=WORK.DS_MERGE
+
+NOTE: PROC PRINT completed: 8 observations printed, 9 variables
+
+NOTE: There were 8 observations read from the data set WORK.DS_MERGE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+64
+65         options fullstimer;
+66
+67         Title "SQL Join Results";
+68
+69         proc sql number;
+70         select coalesce(Name, First_Name) as First_Name, Last_Name, Invite_Method, Address, Phone, Email
+71         	from party.invited left join party.contacts
+72         	on Name=First_Name
+73         		order by First_Name;
+74         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+NOTE: PROC SQL elapsed:
+      real time           0.01 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              456.00k
+      OS Memory           32580.00k
+      Timestamp           12/03/2026 05:07:21 AM
+      Step Count                        8
+      Page Faults                       0
+      Page Reclaims                     138
+      Voluntary Context Switches        29
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           16
+75
+76         options nofullstimer;
+77
+78         proc sort data=party.invited
+79         		  out=party.invited_sort;
+80         	by Name;
+81         run;
+NOTE: PROC SORT data=PARTY.INVITED
+
+NOTE: There were 7 observations read from the data set PARTY.INVITED.
+NOTE: The data set PARTY.INVITED_SORT has 7 observations and 3 variables.
+NOTE: PROC SORT statement used.
+82
+83         proc sort data=party.contacts
+84         		  out=party.contacts_sort;
+85         	by First_Name;
+86         run;
+NOTE: PROC SORT data=PARTY.CONTACTS
+
+NOTE: There were 6 observations read from the data set PARTY.CONTACTS.
+NOTE: The data set PARTY.CONTACTS_SORT has 6 observations and 7 variables.
+NOTE: PROC SORT statement used.
+87
+88         Data ds2_merge;
+89         	retain First_Name Last_Name Invite_Method Address Phone Email;
+90         	Keep First_Name Last_Name Invite_Method Address Phone Email;
+91         	length First_Name $ 9;
+92         	merge party.invited_sort(in=inT1 rename=(Name=First_Name))
+93         		  party.contacts_sort(in=inT2);
+94         	by First_Name;
+95         	if inT1;
+96         run;
+NOTE: DATA WORK.DS2_MERGE
+
+
+NOTE: There were 7 observations read from the data set PARTY.INVITED_SORT.
+NOTE: There were 6 observations read from the data set PARTY.CONTACTS_SORT.
+NOTE: The data set WORK.DS2_MERGE has 7 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+97
+98         Title "Data Step Merge Results";
+99         proc print data=ds2_merge;
+100        run;
+NOTE: PROC PRINT data=WORK.DS2_MERGE
+
+NOTE: PROC PRINT completed: 7 observations printed, 6 variables
+
+NOTE: There were 7 observations read from the data set WORK.DS2_MERGE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

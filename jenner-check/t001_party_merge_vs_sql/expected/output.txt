@@ -1,0 +1,50 @@
+                                          Party invitation contact information    05:07 Thursday, December 3, 2026     1
+
+   Row  Name       Invite_Method      Plus  Last_Name  First_Name  Address               Phone     City        State  Email
+----------------------------------------------------------------------------------------------------------------------------------------------
+     1  Nina       Mail                  1  Harnet     Nina        123 Addition Ave      555-0294  Albany      NY     nhar@email.com
+     2  Barbara    Mail                  0  Scholl     Barbara     234 Addition Ave      555-2144  Harlem      NY     bschol@email.com
+     3  Ciara      Hand delivery         0  Weston     Ciara       530 Apt C South St    555-1231  Raleigh     NC     ciwest22@company.com
+     4  Ezekial    Mail                  2  Cruz       Ezekial     134 Sum St            555-1252  Charlotte   NC     ecruz54@email.edu
+     5  Chris      Mail                  0  Smith      Chris       527 Difference Dr     555-2894  Cary        NC     chrissmit@email.com
+     6                                   .  Reynolds   Tony        1 North St            555-2352  Albany      NY     tony@email.org
+     7  Amy        Hand delivery         1
+     8  Simon      Mail                  0
+                                              Data Step Full Merge Result         05:07 Thursday, December 3, 2026     2
+
+        First_                        Last_
+   Obs  Name     Invite_Method  Plus  Name      Address             Phone     City       State  Email
+
+    1   Amy      Hand delivery    1
+    2   Barbara  Mail             0   Scholl    234 Addition Ave    555-2144  Harlem      NY    bschol@email.com
+    3   Chris    Mail             0   Smith     527 Difference Dr   555-2894  Cary        NC    chrissmit@email.com
+    4   Ciara    Hand delivery    0   Weston    530 Apt C South St  555-1231  Raleigh     NC    ciwest22@company.com
+    5   Ezekial  Mail             2   Cruz      134 Sum St          555-1252  Charlotte   NC    ecruz54@email.edu
+    6   Nina     Mail             1   Harnet    123 Addition Ave    555-0294  Albany      NY    nhar@email.com
+    7   Simon    Mail             0
+    8   Tony                      .   Reynolds  1 North St          555-2352  Albany      NY    tony@email.org
+
+                                                    SQL Join Results              05:07 Thursday, December 3, 2026     3
+
+   Row  First_Name  Last_Name  Invite_Method  Address               Phone     Email
+------------------------------------------------------------------------------------------------------
+     1  Amy                    Hand delivery
+     2  Barbara     Scholl     Mail           234 Addition Ave      555-2144  bschol@email.com
+     3  Chris       Smith      Mail           527 Difference Dr     555-2894  chrissmit@email.com
+     4  Ciara       Weston     Hand delivery  530 Apt C South St    555-1231  ciwest22@company.com
+     5  Ezekial     Cruz       Mail           134 Sum St            555-1252  ecruz54@email.edu
+     6  Nina        Harnet     Mail           123 Addition Ave      555-0294  nhar@email.com
+     7  Simon                  Mail
+                                                Data Step Merge Results           05:07 Thursday, December 3, 2026     4
+
+                 First_     Last_
+          Obs    Name       Name      Invite_Method    Address               Phone       Email
+
+           1     Amy                  Hand delivery
+           2     Barbara    Scholl    Mail             234 Addition Ave      555-2144    bschol@email.com
+           3     Chris      Smith     Mail             527 Difference Dr     555-2894    chrissmit@email.com
+           4     Ciara      Weston    Hand delivery    530 Apt C South St    555-1231    ciwest22@company.com
+           5     Ezekial    Cruz      Mail             134 Sum St            555-1252    ecruz54@email.edu
+           6     Nina       Harnet    Mail             123 Addition Ave      555-0294    nhar@email.com
+           7     Simon                Mail
+

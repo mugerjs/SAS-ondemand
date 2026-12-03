@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_party_ready2contact",
+  "source_file": "party2.sas",
+  "source_blob_sha": "e2feb6d8f14cb5803217eb1f3af0ec821e460db2",
+  "source_commit": "626439f2d6b6356ea2a5b35bd2b08a02705ce173",
+  "notes": "Three-way split (ready2contact / need_info / not_invited) from a merge with IN= flags; the autoexec builds a few mock rows shaped like the invited and contacts sheets. Script is byte-identical to party2.sas."
+}

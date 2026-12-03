@@ -1,0 +1,11 @@
+                                                    Ready to contact              05:07 Thursday, December 3, 2026     1
+
+             First_     Last_
+      Obs    Name       Name      Invite_Method    Plus    Address               Phone       Email
+
+       1     Barbara    Scholl    Mail               0     234 Addition Ave      555-2144    bschol@email.com
+       2     Chris      Smith     Mail               0     527 Difference Dr     555-2894    chrissmit@email.com
+       3     Ciara      Weston    Hand delivery      0     530 Apt C South St    555-1231    ciwest22@company.com
+       4     Ezekial    Cruz      Mail               2     134 Sum St            555-1252    ecruz54@email.edu
+       5     Nina       Harnet    Mail               1     123 Addition Ave      555-0294    nhar@email.com
+

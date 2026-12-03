@@ -1,0 +1,91 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for party.xlsx: the invited and contacts sheets, a few rows each */
+5          libname party ".";
+NOTE: Library PARTY assigned path=..
+6          data party.invited;
+7          	length Name $ 9 Invite_Method $ 13;
+8          	input Name $ Invite_Method & $13. Plus;
+9          	datalines;
+17         ;
+18         run;
+NOTE: DATA PARTY.INVITED
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set PARTY.INVITED has 7 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19         data party.contacts;
+20         	length Last_Name First_Name $ 9 Address $ 20 Phone $ 8 City $ 10 State $ 2 Email $ 24;
+21         	input Last_Name $ First_Name $ Address & $20. Phone $ City $ State $ Email $;
+22         	datalines;
+29         ;
+30         run;
+NOTE: DATA PARTY.CONTACTS
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set PARTY.CONTACTS has 6 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         proc sort data=party.invited
+33         		  out=invited_sort;
+34         	by Name;
+35         run;
+NOTE: PROC SORT data=PARTY.INVITED
+
+NOTE: There were 7 observations read from the data set PARTY.INVITED.
+NOTE: The data set WORK.INVITED_SORT has 7 observations and 3 variables.
+NOTE: PROC SORT statement used.
+36
+37         proc sort data=party.contacts
+38         		  out=contacts_sort;
+39         	by First_Name;
+40         run;
+NOTE: PROC SORT data=PARTY.CONTACTS
+
+NOTE: There were 6 observations read from the data set PARTY.CONTACTS.
+NOTE: The data set WORK.CONTACTS_SORT has 6 observations and 7 variables.
+NOTE: PROC SORT statement used.
+41
+42         Data ready2contact need_info not_invited;
+43         	retain First_Name Last_Name Invite_Method Plus Address Phone Email;
+44         	Keep First_Name Last_Name Invite_Method Plus Address Phone Email;
+45         	length First_Name $ 9;
+46         	merge invited_sort(in=inT1 rename=(Name=First_Name)) contacts_sort(in=inT2);
+47         	by First_Name;
+48
+49         	if inT1 and inT2 then output ready2contact;
+50         		else if inT1 and not inT2 then output need_info;
+51         		else output not_invited;
+52         run;
+NOTE: DATA WORK.READY2CONTACT WORK.NEED_INFO WORK.NOT_INVITED
+
+NOTE: Multi-output DATA step splits stream into: ready2contact need_info not_invited
+
+NOTE: There were 7 observations read from the data set WORK.INVITED_SORT.
+NOTE: There were 6 observations read from the data set WORK.CONTACTS_SORT.
+NOTE: The data set WORK.READY2CONTACT has 5 observations and 7 variables.
+NOTE: The data set WORK.NEED_INFO has 2 observations and 7 variables.
+NOTE: The data set WORK.NOT_INVITED has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53
+54         Title "Ready to contact";
+55         proc print data=ready2contact;
+56         run;
+NOTE: PROC PRINT data=WORK.READY2CONTACT
+
+NOTE: PROC PRINT completed: 5 observations printed, 7 variables
+
+NOTE: There were 5 observations read from the data set WORK.READY2CONTACT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

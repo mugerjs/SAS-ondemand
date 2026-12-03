@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_party_merge_vs_sql",
+  "source_file": "party.sas",
+  "source_blob_sha": "a5d8c21a2d03df38437a4d4aed8dbb42640a18cd",
+  "source_commit": "626439f2d6b6356ea2a5b35bd2b08a02705ce173",
+  "notes": "Full join, data step merge and PROC SQL left join of the invited and contacts sheets; the xlsx libname line is swapped for a local library and the autoexec builds a few mock rows with the same columns. Analysis steps unchanged."
+}

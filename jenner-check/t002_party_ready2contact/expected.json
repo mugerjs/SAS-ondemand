@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-03T05:07:33.086291Z",
+  "_captured_run_id": "r_193a678257a5413582f9133d76656423",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PARTY.INVITED has 7 observations and 3 variables.",
+    "NOTE: The data set PARTY.CONTACTS has 6 observations and 7 variables.",
+    "NOTE: The data set WORK.READY2CONTACT has 5 observations and 7 variables.",
+    "NOTE: The data set WORK.NEED_INFO has 2 observations and 7 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
